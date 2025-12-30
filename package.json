@@ -1,0 +1,33 @@
+{
+  "name": "authz-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "ledger": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "vitest run",
+    "dev:test": "vitest",
+    "ledger": "node dist/cli.js",
+    "demo:deny": "node demo/deny_missing_permission.js",
+    "demo:allow": "node demo/allow_with_permission.js",
+    "demo:self": "node demo/deny_self_approval.js",
+    "demo:filesink": "node demo/filesink_jsonl.js",
+    "demo:strict": "node demo/strict_audit_failure.js",
+    "demo:programmatic": "node demo/programmatic_policy.js",
+    "demo:middleware": "node demo/middleware_adapter.js",
+    "demo:all": "npm run build && node -e \"(async ()=>{const cmds=['demo/deny_missing_permission.js','demo/allow_with_permission.js','demo/deny_self_approval.js','demo/filesink_jsonl.js','demo/strict_audit_failure.js','demo/programmatic_policy.js','demo/middleware_adapter.js']; for(const f of cmds){ console.log('--- running',f); await import('node:child_process').then(mod=>mod.execSync('node '+f,{stdio:'inherit'})); }})()\""
+  },
+  "dependencies": {
+    "fast-json-stable-stringify": "^2.1.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.25",
+    "@types/js-yaml": "^4.0.9",
+    "typescript": "^5.6.3",
+    "vitest": "^2.0.5"
+  }
+}

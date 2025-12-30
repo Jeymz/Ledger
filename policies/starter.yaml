@@ -1,0 +1,23 @@
+- id: deny_missing_invoice_approve_permission
+  description: Must have invoice:approve permission
+  applies_to:
+    action: invoice:approve
+    resource_type: invoice
+  when:
+    op: not
+    arg:
+      op: in
+      left: { value: invoice:approve }
+      right: { path: subject.permissions }
+  deny_reason: MISSING_PERMISSION
+
+- id: deny_self_approval
+  description: Cannot approve your own invoice
+  applies_to:
+    action: invoice:approve
+    resource_type: invoice
+  when:
+    op: ==
+    left: { path: resource.attributes.owner_id }
+    right: { path: subject.id }
+  deny_reason: SELF_APPROVAL
